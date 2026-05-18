@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>E-Commerce Dashboard | Analisis Provinsi v1.0</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome & Google Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="title-section">
+                <h1><i class="fas fa-chart-line"></i> E-Commerce Adoption Dashboard</h1>
+                <p>Analisis Diagnostik & Visualisasi Data Provinsi (v1.0)</p>
+            </div>
+            <div class="badge-version">
+                <i class="fas fa-database"></i> Live CRUD | Update Data
+            </div>
+        </div>
+
+        <!-- KPI CARDS -->
+        <div class="kpi-row" id="kpiContainer">
+            <!-- akan diisi javascript -->
+        </div>
+
+        <!-- FORM INPUT / UPDATE / HAPUS -->
+        <div class="form-panel">
+            <div class="form-group">
+                <label><i class="fas fa-map-marker-alt"></i> Provinsi</label>
+                <input type="text" id="provName" placeholder="Contoh: Papua Tengah" list="provinsiList">
+                <datalist id="provinsiList"></datalist>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-chart-simple"></i> E-Commerce (%)</label>
+                <input type="number" id="ecomPct" step="0.01" placeholder="0 - 100">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-store"></i> Non E-Commerce (%)</label>
+                <input type="number" id="nonecomPct" step="0.01" placeholder="Otomatis" readonly style="background:#f1f5f9;">
+            </div>
+            <div class="form-group">
+                <label>Total (%)</label>
+                <input type="number" id="totalPct" step="0.01" value="100" readonly style="background:#f1f5f9;">
+            </div>
+            <div class="form-actions">
+                <button id="btnAdd" class="btn-primary"><i class="fas fa-save"></i> Simpan / Update</button>
+                <button id="btnClearForm" class="btn-secondary"><i class="fas fa-undo-alt"></i> Reset</button>
+            </div>
+            <small class="form-note">*Isi provinsi & E-Commerce, Non-Ecommerce otomatis. Edit pilih baris tabel.</small>
+        </div>
+
+        <!-- GRAFIK AREA: 2 KOLOM -->
+        <div class="grid-2col">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar"></i> Top 10 Provinsi E-Commerce Tertinggi
+                    <span class="card-badge">urutan menurun</span>
+                </div>
+                <div class="card-body">
+                    <canvas id="barChartTop" width="400" height="260"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-pie"></i> Komparasi: Provinsi Terpilih vs Rata-rata
+                </div>
+                <div class="card-body">
+                    <canvas id="pieSample" width="400" height="220"></canvas>
+                    <div class="pie-caption">Klik baris tabel untuk update pie chart (provinsi terpilih)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABEL DATA PROVINSI -->
+        <div class="card full-width">
+            <div class="card-header">
+                <i class="fas fa-table-list"></i> Dataset E-Commerce per Provinsi
+                <span class="card-badge">klik baris → edit / hapus</span>
+            </div>
+            <div class="card-body table-wrapper">
+                <table class="data-table" id="provTable">
+                    <thead>
+                        <tr><th>Provinsi</th><th>E-Commerce (%)</th><th>Non E-Commerce (%)</th><th>Total</th><th>Aksi</th></tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- INSIGHT & DIAGNOSTIK + FEW/GESTALT -->
+        <div class="insight-box">
+            <div class="insight-header">
+                <i class="fas fa-lightbulb"></i> 
+                <strong>Interpretasi Insight & Laporan Analisis Diagnostik</strong>
+                <span class="insight-tag">Few · Gestalt · Usability</span>
+            </div>
+            <ul class="insight-list">
+                <li><strong>Diagnostik :</strong> DKI Jakarta memiliki penetrasi e-commerce tertinggi (56.79%) >2x lipat Nusa Tenggara Timur (18.2%). Ketimpangan digital timur vs barat masih tajam.</li>
+                <li><strong>Insight Interaktif :</strong> User dapat menambah/edit provinsi baru (Papua Tengah, Papua Pegunungan). Perubahan realtime pada KPI, bar chart & pie chart.</li>
+                <li><strong>Prinsip Few (Dashboard) :</strong> Fokus pada rasio e-commerce, gunakan visual sederhana, kontrol CRUD untuk analisis skenario tanpa overload informasi.</li>
+                <li><strong>Prinsip Gestalt :</strong> Kedekatan (KPI berdekatan), Kesamaan (warna biru untuk e-commerce), Kontinuitas (tabel & grafik terhubung), Figure/Ground (tombol aksi menonjol).</li>
+                <li><strong>Uji Usability :</strong> Feedback realtime, konfirmasi hapus, input otomatis (non = 100 - ecom), validasi duplikat, edit via klik baris.</li>
+            </ul>
+        </div>
+        
+        <footer>
+            Dashboard v1.0 — Laporan Diagnostik · Perancangan interaktivitas · Prinsip Gestalt & Few · <i class="fas fa-chalkboard-user"></i>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
